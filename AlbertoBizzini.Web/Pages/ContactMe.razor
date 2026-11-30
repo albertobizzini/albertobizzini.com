@@ -70,7 +70,6 @@
                         @if (Model.TurnstileTokenIsNull)
                         {
                             @L["AreYouAHumanBeingLabel"]
-                            <Turnstile @ref="_turnstile" OnCallback="OnCallback" Options="_options" />
                         }
                         else if (!_hideYouAreAHumanBeingLabel)
                         {
@@ -78,6 +77,8 @@
                                 @L["ItSeemsYouAreAHumanBeingLabel"]
                             </MudAlert>
                         }
+
+                        <Turnstile @ref="_turnstile" OnCallback="OnCallback" Options="_options" />
                     </MudStack>
 
                 </MudStack>
