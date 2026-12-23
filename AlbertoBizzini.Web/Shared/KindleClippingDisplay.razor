@@ -1,6 +1,7 @@
 @using KindleClippings
 @inject NavigationManager Nav
 @inject IStringLocalizer<KindleClippingDisplay> L
+@inject KindleClippingService KindleService
 
 @if (JustTheQuote)
 {
@@ -10,8 +11,16 @@
     }
     else
     {
-        <MudStack Row Justify="Justify.FlexStart" AlignItems="AlignItems.Center" StretchItems="StretchItems.Start" Spacing="1">
+        <MudStack Row Justify="Justify.FlexStart" AlignItems="AlignItems.Stretch" StretchItems="StretchItems.Start" Spacing="1">
+            @if (ShowBookClippingNavigator)
+            {
+                @BookNavigationButton(true)
+            }
             <MudText HtmlTag="@HtmlTag" Color="@Color"><MudHighlighter Text="@Clipping.QuotedText" HighlightedTexts="@HighlightedTexts" /></MudText>
+            @if (ShowBookClippingNavigator)
+            {
+                @BookNavigationButton(false)
+            }
 
             @if (!HideShareButton)
             {
@@ -33,7 +42,19 @@ else
                 }
                 else
                 {
-                    <MudText HtmlTag="@HtmlTag" Color="@Color"><MudHighlighter Text="@Clipping.QuotedText" HighlightedTexts="@HighlightedTexts" /></MudText>
+                    <MudStack Row AlignItems="AlignItems.Center" Spacing="1">
+                        @if (ShowBookClippingNavigator)
+                        {
+                            @BookNavigationButton(true)
+                        }
+                        <div style="flex: 1; min-width: 0;">
+                            <MudText HtmlTag="@HtmlTag" Color="@Color"><MudHighlighter Text="@Clipping.QuotedText" HighlightedTexts="@HighlightedTexts" /></MudText>
+                        </div>
+                        @if (ShowBookClippingNavigator)
+                        {
+                            @BookNavigationButton(false)
+                        }
+                    </MudStack>
                 }
             </MudPaper>
             @if (Clipping is not null)
@@ -76,7 +97,39 @@ else
     [Parameter] public Clipping Clipping { get; set; }
     [Parameter] public bool JustTheQuote { get; set; } = false;
     [Parameter] public bool HideShareButton { get; set; } = false;
+    [Parameter] public bool ShowBookClippingNavigator { get; set; } = false;
     [Parameter] public IEnumerable<string> HighlightedTexts { get; set; }
     [Parameter] public string HtmlTag { get; set; } = "em";
     [Parameter] public Color Color { get; set; } = Color.Info;
+
+    private Clipping? _previous;
+    private Clipping? _next;
+    private int _navigationRequest;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var request = ++_navigationRequest;
+        _previous = null;
+        _next = null;
+
+        if (!ShowBookClippingNavigator || Clipping is null)
+            return;
+
+        var neighbors = await KindleService.GetBookClippingNeighborsAsync(Clipping.Id);
+        if (request != _navigationRequest)
+            return;
+
+        (_previous, _next) = neighbors;
+    }
+
+    private RenderFragment BookNavigationButton(bool previous) => @<MudTooltip Text="@(L[previous ? "PreviousBookClippingTooltip" : "NextBookClippingTooltip"])">
+        <MudIconButton Variant="Variant.Outlined"
+                       Size="Size.Small"
+                       Color="Color.Primary"
+                       Icon="@(previous ? Icons.Material.TwoTone.KeyboardArrowLeft : Icons.Material.TwoTone.KeyboardArrowRight)"
+                       aria-label="@(L[previous ? "PreviousBookClippingTooltip" : "NextBookClippingTooltip"])"
+                       Disabled="@((previous ? _previous : _next) is null)"
+                       Href="@((previous ? _previous : _next) is { } target ? $"/clipping/{Uri.EscapeDataString(target.Id)}" : null)"
+                       Class="mx-1"/>
+    </MudTooltip>;
 }

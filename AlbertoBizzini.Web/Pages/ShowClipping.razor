@@ -15,7 +15,7 @@
 
 @if (_loading || _clipping is not null)
 {
-	<KindleClippingDisplay Clipping="_clipping" HideShareButton />
+	<KindleClippingDisplay Clipping="_clipping" HideShareButton ShowBookClippingNavigator />
 	<MudStack Row Justify="Justify.Center" AlignItems="AlignItems.Center" Spacing="1">
 		<KindleShareClippingButton Clipping="_clipping" Size="Size.Medium" />
 	</MudStack>

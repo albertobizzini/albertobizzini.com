@@ -126,4 +126,10 @@
   <data name="ExtractedFromLabel" xml:space="preserve">
     <value>Estratto da:</value>
   </data>
+  <data name="PreviousBookClippingTooltip" xml:space="preserve">
+    <value>Evidenziazione precedente nel libro</value>
+  </data>
+  <data name="NextBookClippingTooltip" xml:space="preserve">
+    <value>Evidenziazione successiva nel libro</value>
+  </data>
 </root>

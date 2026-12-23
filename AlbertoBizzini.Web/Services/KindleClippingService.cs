@@ -76,6 +76,33 @@ public class KindleClippingService
         return _dict.TryGetValue(id, out var clipping) ? clipping : null;
     }
 
+    public async Task<(Clipping? Previous, Clipping? Next)> GetBookClippingNeighborsAsync(string id)
+    {
+        var data = await LoadAsync();
+        if (!_dict!.TryGetValue(id, out var current) || current.Book is null)
+            return (null, null);
+
+        var clippings = data
+            .Where(c => c.Book is not null &&
+                string.Equals(c.Book.Title, current.Book.Title, StringComparison.Ordinal) &&
+                string.Equals(c.Book.Author, current.Book.Author, StringComparison.Ordinal))
+            .OrderBy(c => c.StartLocation is null)
+            .ThenBy(c => c.StartLocation)
+            .ThenBy(c => c.Page is null)
+            .ThenBy(c => c.Page)
+            .ThenBy(c => c.AddedOn is null)
+            .ThenBy(c => c.AddedOn)
+            .ThenBy(c => c.Id, StringComparer.Ordinal)
+            .ToList();
+
+        var index = clippings.FindIndex(c => c.Id == id);
+        if (index < 0)
+            return (null, null);
+
+        return (index > 0 ? clippings[index - 1] : null,
+            index + 1 < clippings.Count ? clippings[index + 1] : null);
+    }
+
     public async Task<Clipping?> GetRandomClippingAsync()
     {
         var data = await LoadAsync();
