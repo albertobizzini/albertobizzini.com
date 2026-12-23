@@ -13,8 +13,11 @@ public enum ClippingType
 
 public class Clipping
 {
+    private const bool AutoQuote = false;
     private const string StartQuote = "«";
     private const string EndQuote = "»";
+    private const string StartDoubleQuote = "“";
+    private const string EndDoubleQuote = "”";
 
     public string Id { get; set; }
     public Book Book {  get; init; }
@@ -34,6 +37,13 @@ public class Clipping
     public DateTime? ImportedAt { get; init; }
 
     [JsonIgnore]
-    public string? QuotedText => !IsAlreadyQuoted ? string.Concat(StartQuote, Text?.Trim(), EndQuote) : Text?.Trim();
-    public bool IsAlreadyQuoted => !string.IsNullOrWhiteSpace(Text) ? Text.Trim().StartsWith(StartQuote) && Text.Trim().EndsWith(EndQuote) : false;    
+    public bool IsDoubleQuoted => !string.IsNullOrWhiteSpace(Text) ? Text.Trim().StartsWith(StartDoubleQuote) : false;
+
+    [JsonIgnore]
+    public string? QuotedText => !AutoQuote 
+        ? Text 
+        : IsDoubleQuoted
+            ? string.Concat(StartQuote, Text, EndQuote)
+            : string.Concat(StartDoubleQuote, Text, EndDoubleQuote);
+
 }
