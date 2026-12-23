@@ -136,4 +136,7 @@
   <data name="LastImportedAtMessage" xml:space="preserve">
     <value>(data updated at: {0})</value>
   </data>
+  <data name="ShowClippingTooltip" xml:space="preserve">
+    <value>Show clipping</value>
+  </data>
 </root>

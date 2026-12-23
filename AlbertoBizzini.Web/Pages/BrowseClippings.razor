@@ -179,7 +179,9 @@
                 <RowTemplate>
                     <MudTd>
                         <KindleClippingDisplay Clipping="@context"
-                                               HighlightedTexts="@_searchkeywords" />
+                                               HighlightedTexts="@_searchkeywords">
+                            <QuoteSuffix>@ShowClippingButton(context.Id)</QuoteSuffix>
+                        </KindleClippingDisplay>
                     </MudTd>
                 </RowTemplate>
 
@@ -216,7 +218,9 @@
                         <CellTemplate>
                             <KindleClippingDisplay Clipping="@context.Item"
                                                    HighlightedTexts="@_searchkeywords"
-                                                   JustTheQuote />
+                                                   JustTheQuote>
+                                <QuoteSuffix>@ShowClippingButton(context.Item.Id)</QuoteSuffix>
+                            </KindleClippingDisplay>
                         </CellTemplate>
                     </TemplateColumn>
 
@@ -273,6 +277,16 @@
     private string? _titleClippingId { get; set; }
 
     private bool _loading = true;
+
+    private static string GetClippingUrl(string id) => $"/clipping/{Uri.EscapeDataString(id)}";
+
+    private RenderFragment ShowClippingButton(string id) => @<span style="white-space: nowrap;">&#160;<MudTooltip Text="@L["ShowClippingTooltip"]">
+        <MudIconButton Icon="@Icons.Material.TwoTone.NorthEast"
+                       Color="Color.Primary"
+                       Size="Size.Small"
+                       Href="@GetClippingUrl(id)"
+                       aria-label="@L["ShowClippingTooltip"]" />
+    </MudTooltip></span>;
 
     private DateTime? _lastImportedAt = null;
 

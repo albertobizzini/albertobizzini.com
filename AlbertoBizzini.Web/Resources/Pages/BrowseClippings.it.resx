@@ -156,4 +156,7 @@
   <data name="LastImportedAtMessage" xml:space="preserve">
     <value>(dati aggiornati al: {0})</value>
   </data>
+  <data name="ShowClippingTooltip" xml:space="preserve">
+    <value>Mostra l'evidenziazione</value>
+  </data>
 </root>

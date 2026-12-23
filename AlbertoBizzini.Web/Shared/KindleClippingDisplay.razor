@@ -16,7 +16,7 @@
             {
                 @BookNavigationButton(true)
             }
-            <MudText HtmlTag="@HtmlTag" Color="@Color"><MudHighlighter Text="@Clipping.QuotedText" HighlightedTexts="@HighlightedTexts" /></MudText>
+            <MudText HtmlTag="@HtmlTag" Color="@Color"><MudHighlighter Text="@Clipping.QuotedText" HighlightedTexts="@HighlightedTexts" />@QuoteSuffix</MudText>
             @if (ShowBookClippingNavigator)
             {
                 @BookNavigationButton(false)
@@ -48,7 +48,7 @@ else
                             @BookNavigationButton(true)
                         }
                         <div style="flex: 1; min-width: 0;">
-                            <MudText HtmlTag="@HtmlTag" Color="@Color"><MudHighlighter Text="@Clipping.QuotedText" HighlightedTexts="@HighlightedTexts" /></MudText>
+                            <MudText HtmlTag="@HtmlTag" Color="@Color"><MudHighlighter Text="@Clipping.QuotedText" HighlightedTexts="@HighlightedTexts" />@QuoteSuffix</MudText>
                         </div>
                         @if (ShowBookClippingNavigator)
                         {
@@ -98,6 +98,7 @@ else
     [Parameter] public bool JustTheQuote { get; set; } = false;
     [Parameter] public bool HideShareButton { get; set; } = false;
     [Parameter] public bool ShowBookClippingNavigator { get; set; } = false;
+    [Parameter] public RenderFragment? QuoteSuffix { get; set; }
     [Parameter] public IEnumerable<string> HighlightedTexts { get; set; }
     [Parameter] public string HtmlTag { get; set; } = "em";
     [Parameter] public Color Color { get; set; } = Color.Info;
